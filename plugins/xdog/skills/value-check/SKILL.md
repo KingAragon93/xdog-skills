@@ -35,8 +35,11 @@ are available, say so. Do not quote ratios or price targets from memory.
 
 2. **Analysts.** Call `analyst_ratings`. Read:
    - `consensus`: counts of buy, hold and sell, `total`, `label`
-   - `price_target`: `consensus_target`, `num_analysts`,
-     `implied_upside_pct`, `trend`
+   - `price_target`: `consensus_target` (the 12-month average) with
+     `num_analysts` and `implied_upside_pct`; `recent_target` (targets issued
+     in the last quarter) with `implied_upside_recent_pct`; `trend`
+   - `warnings`: one appears when recent targets sit 15% or more away from
+     the 12-month consensus
    - `rating_momentum`: `upgrades`, `downgrades`, `trend`
    - `recent_changes`
 
@@ -69,6 +72,12 @@ are available, say so. Do not quote ratios or price targets from memory.
   company's own growth. Never call a P/E high or low by itself.
 - An analyst target is an opinion with a date, not a fair value. Give the
   number of analysts behind it. Under five is thin.
+- When `recent_target` and `consensus_target` differ, give both and lead with
+  the recent one. Never quote the 12-month upside alone while targets are
+  being cut or raised.
+- `xdog_valuation` and `analyst_ratings` can report different analyst
+  targets, because they average different windows. Quote the ratings tool's
+  figures and name the window.
 - Give `fiscal_period` and `as_of`. Fundamentals are as old as the last
   report.
 - If `computed` is false for a lens, or it is in `lenses_skipped`, do not use
