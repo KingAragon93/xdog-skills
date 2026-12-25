@@ -20,4 +20,10 @@ Or ask your agent: "install the xDog skills".
 
 | Skill | Ask something like |
 |---|---|
+| `stock-check` | "Is GS a buy here?" |
+| `number-check` | "This post says options price a 9% move. Is that real?" |
+| `expected-move` | "How big a move is priced into NVDA?" |
 | `seasonal-window` | "How does the market usually trade the week after Christmas?" |
+
+Each skill uses only numbers the tools return, and says so when something
+cannot be checked.
