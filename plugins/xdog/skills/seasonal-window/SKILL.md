@@ -58,7 +58,7 @@ connect. Do not answer from memory instead.
    `start_date` = today and `end_date` = about `days_after` trading days past
    the event. Pick out the items that can move the tape: Fed, CPI, jobs, large
    earnings, early closes. For a single stock, also call `key_events` for the
-   symbol and read what options are pricing against the stock's usual move.
+   symbol with `include_iv: true` and read what options are pricing against the stock's usual move.
 
 5. **Write the breakdown** in this order:
    - One sentence that answers the question (for example "Up the next day in 7

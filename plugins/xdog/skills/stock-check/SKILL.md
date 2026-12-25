@@ -35,7 +35,8 @@ from memory.
    more than about 1% from `latest_close`, use the fresh price when judging the
    distance to `entry`, `stop` and `target`.
 
-3. **Look for a reason not to.** Call `key_events` for the symbol. Flag earnings
+3. **Look for a reason not to.** Call `key_events` for the symbol with
+   `include_iv: true`. Flag earnings
    or another dated event inside the next two weeks: the plan's stop does not
    protect against a gap.
 

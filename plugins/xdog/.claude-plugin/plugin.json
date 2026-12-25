@@ -1,7 +1,7 @@
 {
   "name": "xdog",
   "description": "Research workflows for the xDog Trading MCP tools",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "xDog Trading",
     "url": "https://xdogtrading.com"
@@ -12,6 +12,9 @@
     "options",
     "trading",
     "seasonality",
-    "market-research"
+    "market-research",
+    "options-flow",
+    "insider-trading",
+    "dark-pool"
   ]
 }

@@ -23,8 +23,8 @@ are available, say so. Do not quote an implied move from memory.
 
 ## Steps
 
-1. Call `key_events` for the symbol (defaults are fine; `include_iv` must be on).
-   Read `iv_snapshot`:
+1. Call `key_events` for the symbol with `include_iv: true`. It is off by
+   default, and without it there is no `iv_snapshot`. Read `iv_snapshot`:
    - `stock_price`, `atm_strike`, `straddle_cost`
    - `expiry_used`, `days_to_expiry`
    - `expected_move_pct`, `expected_move_dollar`
