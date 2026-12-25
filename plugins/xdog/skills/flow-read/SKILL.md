@@ -30,37 +30,32 @@ are available, say so. Do not describe flow from memory.
      stock above about $300, pass roughly 10% of the price so the read is not
      cut off.
 
-2. **Read `daily_flow`**, one row per day: `calls` and `puts` (contracts),
-   `call_value` and `put_value` (dollars of premium), `net_value`, `close`.
-   Add up the window and work out the call share: call dollars divided by
-   call plus put dollars.
+2. **Read `totals`**: `call_value` and `put_value` (dollars of premium over
+   the window), `call_share_pct`, `lean` (`calls` at a 65% call share or more,
+   `puts` at 35% or less, otherwise `mixed`), `most_call_heavy_day`,
+   `most_put_heavy_day`. Use these as given.
 
-   `net_value` is call premium minus put premium. It is **not** buying minus
-   selling. A positive number means more money traded in calls than in puts,
-   nothing more.
+   This is premium traded in calls against puts. It is **not** buying against
+   selling, and `net_value` in `daily_flow` is not buying pressure either.
 
-3. **Describe the lean** from the call share:
-   - above about 65% → money was mostly in calls
-   - 35% to 65% → mixed; say mixed
-   - below about 35% → money was mostly in puts
-
-   Then check the days against each other. One lopsided day inside a mixed
-   week is one day, not a trend. Say which day.
+3. **Describe the lean** using `lean` and the share. `mixed` is a real answer:
+   say mixed. Then read `daily_flow` (one row per day) to see whether the lean
+   was steady or came from one day. One lopsided day inside a mixed week is
+   one day, not a trend. Say which day.
 
 4. **Read `outliers`**, the orders far above this stock's own normal size.
    Each has `market_time_r`, `symbol` (the contract), `strike_price`,
-   `expr_date`, `C` or `P` (contracts; whichever is filled tells you call or
-   put), `p` (price per contract), `side` (`BOUGHT` or `SOLD`), `value`, and
-   `close` (the stock price).
+   `expr_date`, `option_type` (`call` or `put`), `C` or `P` (contracts), `p`
+   (price per contract), `side` (`BOUGHT` or `SOLD`), `value`, `close` (the
+   stock price), `moneyness` and `paired_same_minute`.
 
-   For the largest two or three, work out before describing them:
-   - **In or out of the money.** A call with a strike far below the stock
-     price, or a put far above it, is deep in the money. It behaves like the
-     stock itself and is often a stock replacement, a roll or a hedge. It is
-     not a bet on a big move.
-   - **Paired orders.** Two orders in the same minute, same size, one `BOUGHT`
-     and one `SOLD`, at different expiries or strikes, are a roll or a spread.
-     Report them as one trade.
+   For the largest two or three, check before describing them:
+   - **`moneyness: deep_in_the_money`.** The order behaves like the stock
+     itself and is often a stock replacement, a roll or a hedge. It is not a
+     bet on a big move.
+   - **`paired_same_minute: true`.** An order on the other side printed in
+     the same minute. Find its partner in the list (same time, similar size)
+     and report the two as one trade: a roll or a spread.
    - **Side.** `BOUGHT` and `SOLD` are the tool's read of each order. A call
      that was sold is not a bullish bet. Say what the seller or buyer gains
      and where ("collects the premium if the stock stays above $330"), and

@@ -29,6 +29,9 @@ Or ask your agent: "install the xDog skills".
 | `insider-read` | "Are insiders selling TSLA?" |
 | `dark-pool-read` | "Is the dark pool activity on AMD unusual?" |
 | `week-ahead` | "What should I watch next week?" |
+| `option-pick` | "Which call should I buy for a two-week NVDA swing?" |
+| `value-check` | "Is AAPL overvalued?" |
+| `find-setups` | "What's worth a look today?" |
 
 Each skill uses only numbers the tools return, and says so when something
 cannot be checked.

@@ -31,6 +31,8 @@ are available, say so. Do not list events from memory: dates move.
    - `event_type: "economic"`: `event_name`, `date`, `importance`
    - `event_type: "earnings"`: `symbol`, `date`, `consensus_eps`,
      `consensus_revenue`
+   - `event_type: "market"`: days the market is closed (`importance:
+     "closed"`) or closes early at 1 PM ET (`"early_close"`)
    - `earnings_in_window` (the full count; the rows are the largest by
      revenue) and `notes`
 
@@ -52,16 +54,17 @@ are available, say so. Do not list events from memory: dates move.
    its high (`drawdowns`), which sectors lead and lag (`rotation`), and the
    seasonal base rate for this part of the year. If a market holiday falls in
    or just before the window, call it again with that `event` (for example
-   `christmas`, `thanksgiving`, `july_4`) and read `event_window.stats`.
+   `christmas`, `thanksgiving`, `july_4`) and read `event_window.stats` and
+   `event_window.this_year` (this year's run-in, and progress so far if the
+   holiday has passed).
 
 5. **Write the briefing**, in this order:
    - **The one thing.** The single event most likely to move the market this
      week, and its day. If nothing stands out, say it is a quiet calendar.
    - **Day by day.** Monday to Friday, one line each: economic releases first,
      then the largest earnings. Leave a day out if nothing is scheduled.
-     `calendar` does not list market holidays or early closes. Mention one
-     only if a tool returned it (for example `event_window.next_date`), and
-     otherwise tell the user to check the exchange schedule for that week.
+     Mark closed days and early closes from the `market` rows. A week with
+     one is a short week: say so in "The one thing" if nothing bigger is on.
    - **Your stocks.** Only the ones with something inside the window: the
      event, the date, and the move options are pricing against that stock's
      usual move.

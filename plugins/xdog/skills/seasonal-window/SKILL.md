@@ -41,6 +41,10 @@ connect. Do not answer from memory instead.
      removed).
    - `dipped_years` and `median_dip_pct`: how often it traded below the
      pre-event close inside the window.
+   - `this_year`: present when the event is within ten days or its window is
+     under way. `status` (`upcoming` or `in_progress`), `run_in_5d_pct` (the
+     five sessions into it, comparable with each row's `prior_5d_pct`),
+     `returns_pct` so far, and `closest_run_in_years`.
    - `next_date`, `rule` and `note`.
 
    When the user asks about "the market", make two more calls with the same
@@ -49,10 +53,12 @@ connect. Do not answer from memory instead.
 3. **Get this year's setup** from the same `seasonal_regime` result: where SPY
    sits against its year high (`drawdowns`), its one-month and three-month
    returns and which sectors lead and lag (`rotation`), and the cycle year
-   (`presidential_cycle`). The tool does not return this year's run-in, so do
-   not claim it resembles a particular past year. You may say what it is
-   clearly not (for example, not a 2018-style selloff into the holiday) when
-   the returned numbers show that.
+   (`presidential_cycle`). If `event_window.this_year` is present, give this
+   year's run-in next to the past ones, and how the window is going so far if
+   it has started. You may name the `closest_run_in_years` and show what
+   those years did, but say plainly that a similar run-in is a description,
+   not a prediction. If `this_year` is absent, do not compare this year with
+   any past year.
 
 4. **Check what is scheduled inside the window.** Call `calendar` with
    `start_date` = today and `end_date` = about `days_after` trading days past

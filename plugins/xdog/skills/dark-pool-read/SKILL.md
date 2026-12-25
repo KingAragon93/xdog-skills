@@ -36,14 +36,17 @@ are available, say so. Do not quote dark pool figures from memory.
    - `deviation_pp` (points above or below the 20-day average) and `zscore`
    - `volume_elevation`: the day's off-exchange shares divided by their own
      20-day average
+   - `backed_by_volume`: set only when the signal is `elevated`. `false` means
+     the share is high only because total volume was thin.
    - `venues` and `notes`
 
 3. **Check the share against the volume.** This is the step that prevents the
    usual mistake. `dark_pool_pct` is a ratio, so it rises when total volume
    falls:
-   - `signal: elevated` **and** `volume_elevation` above about 1.3 → more
-     shares than usual really did trade off exchange. That is worth saying.
-   - `signal: elevated` but `volume_elevation` below 1 → the share is high
+   - `signal: elevated` and `backed_by_volume: true` → more shares than usual
+     really did trade off exchange. Say how much (`volume_elevation`); it is
+     only clearly above normal from about 1.3.
+   - `signal: elevated` and `backed_by_volume: false` → the share is high
      only because the whole day was quiet (a half day, a holiday week). Say
      that plainly. It is not accumulation.
    - `normal` or `low` → say so. That is the usual answer.

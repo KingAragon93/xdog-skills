@@ -37,29 +37,31 @@ are available, say so. Do not recall insider trades from memory.
    - `context`: `10b5-1 plan` means the sale was scheduled in advance.
      `Open market` means the insider chose the timing.
 
-3. **Split by date.** Recent = `transaction_date` in the last 90 days.
-   Baseline = the nine months before that. For each window, add up:
-   - dollars sold, and how much of it was `Open market` rather than plan
-   - dollars bought (`P`)
-   - how many different people traded
+3. **Read `summary`.** The tool has already added the rows up:
+   - `recent` and `prior`: for each window, `sold_usd`, `sold_open_market_usd`,
+     `sold_plan_usd`, `bought_usd`, `sellers`, `buyers`, and the `start`, `end`
+     and `days` it covers
+   - `prior_sold_per_90d_usd`: the usual pace
+   - `pace_ratio`: recent selling against that pace. `open_market_pace_ratio`:
+     the same for sales the insider chose to make. The second one reflects
+     choices; the first includes schedules.
+   - `earliest_transaction_date`, `latest_filing_date`, `caveats`, `headline`
 
-   Note the earliest `transaction_date` returned. If it is well short of a
-   year back, the baseline may cover fewer months than nine: divide by the
-   months it really covers, and say so.
+   Use these numbers as given. Do not re-add the rows to get totals.
 
-4. **Compare the pace.** Divide the baseline dollars sold by 3 (or by the
-   real number of 90-day spans it covers) to get an average 90 days. Do this
-   twice: once for all sales, once for `Open market` sales only. The second
-   number is the one that reflects choices. Then:
-   - recent sales under about 1.5 times that → "in line with their usual pace"
-   - 2 times or more → "faster than usual", and say by how much
-   - no baseline sales at all → say there is nothing to compare against, and
-     describe the recent sales without calling them unusual
+4. **Judge the pace** from `open_market_pace_ratio` first, then `pace_ratio`:
+   - under about 1.5 → "in line with their usual pace"
+   - 2 or more → "faster than usual", and say by how much
+   - null → there is no earlier selling to compare with. Describe the recent
+     sales and do not call them unusual.
+
+   Read `caveats`. If the first one says the history starts later than
+   requested, say the comparison covers only `prior.days` days.
 
    **Check for a cycle before calling it faster.** Executives often sell on
-   the same dates each year or half year, when stock awards vest. If the big
-   recent sales have a matching cluster in the baseline (same people, similar
-   month spacing), compare the recent cluster with that earlier one, not with
+   the same dates each year or half year, when stock awards vest. Look in the
+   rows for an earlier cluster by the same people (similar month spacing). If
+   there is one, compare the recent cluster with that earlier one, not with
    the average. A larger total that is the same schedule at a higher share
    price is routine.
 

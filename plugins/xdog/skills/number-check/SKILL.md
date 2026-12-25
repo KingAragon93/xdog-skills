@@ -34,10 +34,10 @@ are available, say so. Do not judge the claim from memory.
    | Claim is about | Tool | Compare against |
    |---|---|---|
    | "Options price in an X% move" | `key_events` with `include_iv: true` → `iv_snapshot` | `expected_move_pct`, and `move_vs_typical` for the framing |
-   | Earnings date, upcoming events | `key_events`, `calendar` | the dated rows |
-   | Insider buying or selling | `insider_trading` (`days_back: 365`) | last 90 days against the prior nine months; scheduled-plan sales (`context`) |
-   | Options flow, calls vs puts, a big print | `option_flow` | `daily_flow` totals and the `outliers` orders (`net_value` is calls minus puts, not buying minus selling) |
-   | Dark pool / off-exchange share | `dark_pool` | `signal` and `deviation_pp` against its 20-day baseline, with `volume_elevation` |
+   | Earnings date, upcoming events, market closed or early close | `key_events`, `calendar` | the dated rows |
+   | Insider buying or selling | `insider_trading` (`days_back: 365`) | `summary`: `pace_ratio`, `open_market_pace_ratio`, plan vs open-market dollars |
+   | Options flow, calls vs puts, a big print | `option_flow` | `totals` (call share, `lean`) and the `outliers` orders with their `moneyness` and `paired_same_minute`; premium in calls vs puts is not buying vs selling |
+   | Dark pool / off-exchange share | `dark_pool` | `signal` and `deviation_pp` against its 20-day baseline; `backed_by_volume: false` means the share is high only on thin volume |
    | Price, % change, "up N of the last M days" | `price` | the bars |
    | Chart pattern, breakout, support level | `chart_patterns` | pattern, status, trigger |
    | "Usually rallies after <event>" | `seasonal_regime` with `event` | per-year rows, not the average |
