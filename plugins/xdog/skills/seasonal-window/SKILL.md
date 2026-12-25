@@ -46,11 +46,13 @@ connect. Do not answer from memory instead.
    When the user asks about "the market", make two more calls with the same
    event for `QQQ` and `IWM` so large caps, tech and small caps can be compared.
 
-3. **Get this year's setup** from the same `seasonal_regime` result: where the
-   symbol sits against its year high (`drawdowns`), which sectors lead and lag
-   (`rotation`), and the cycle year (`presidential_cycle`). Compare this year's
-   run-in with `prior_5d_pct` in the past rows and name the past years that
-   looked most like it.
+3. **Get this year's setup** from the same `seasonal_regime` result: where SPY
+   sits against its year high (`drawdowns`), its one-month and three-month
+   returns and which sectors lead and lag (`rotation`), and the cycle year
+   (`presidential_cycle`). The tool does not return this year's run-in, so do
+   not claim it resembles a particular past year. You may say what it is
+   clearly not (for example, not a 2018-style selloff into the holiday) when
+   the returned numbers show that.
 
 4. **Check what is scheduled inside the window.** Call `calendar` with
    `start_date` = today and `end_date` = about `days_after` trading days past
@@ -65,8 +67,7 @@ connect. Do not answer from memory instead.
    - The outlier: if `mean_without_biggest_pct` has a different sign from, or is
      far from, the mean, say which year carries the average.
    - The dip: how often and how deep it traded below the pre-event close.
-   - This year: the run-in, distance from the high, leading sectors, and which
-     past years it resembles.
+   - This year: distance from the high, recent trend and leading sectors.
    - What is on the calendar inside the window.
    - The caveat from `note`, in one line.
 
