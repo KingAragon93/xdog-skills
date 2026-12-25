@@ -1,0 +1,14 @@
+{
+  "name": "xdog-skills",
+  "description": "Skills for the xDog Trading MCP tools",
+  "owner": { "name": "xDog Trading", "url": "https://xdogtrading.com" },
+  "plugins": [
+    {
+      "name": "xdog",
+      "description": "Ready-made research workflows that run on the xDog Trading MCP tools: seasonal event breakdowns and more.",
+      "source": "./plugins/xdog",
+      "category": "finance",
+      "homepage": "https://xdogtrading.com"
+    }
+  ]
+}
