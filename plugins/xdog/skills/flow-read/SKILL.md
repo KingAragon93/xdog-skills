@@ -26,6 +26,9 @@ are available, say so. Do not describe flow from memory.
    - `lookback_days: 7` (use 30 if the user asks about a trend)
    - `include_chart: false` unless the user asked for the chart
    - `max_signal_rows: 0` (the daily totals and the outliers are enough)
+   - `min_zscore`: how far from normal an order must be to appear in
+     `outliers`. The default is 2. Raise it (4 to 6) on a heavily traded name
+     to keep only the largest orders.
    - `price_window`: the default covers strikes within $25 of the price. For a
      stock above about $300, pass roughly 10% of the price so the read is not
      cut off.
@@ -85,6 +88,8 @@ are available, say so. Do not describe flow from memory.
 - Quote dollar amounts as returned and rounded to the nearest million. Give
   the expiry with every contract.
 - If `daily_flow` is empty or the call fails, say the flow could not be read.
-  Large, heavily traded names can time out; retry once with a smaller
-  `lookback_days` before giving up.
+  Retry once with a smaller `lookback_days` before giving up.
+- If `outlier_note` is set, the single-order scan did not finish. Say the
+  totals are complete and the big-order list is missing. Do not say there
+  were no big orders.
 - Flow is one input. Do not turn it into a buy or sell call.

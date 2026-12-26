@@ -28,7 +28,10 @@ are available, say so. Do not describe a chart from memory.
    asked to see the chart.
 
 2. **Read each timeframe** under `timeframes`:
-   - `close`, `trend` (`uptrend`, `downtrend`, `sideways`)
+   - `close`, `trend` (`uptrend`, `downtrend`, `sideways`). The trend comes
+     from the last finished swings and is checked against the latest close,
+     so a stock that has fallen through its last swing lows reads `downtrend`
+     even while a bullish-looking older structure is still on the chart.
    - `patterns`: empty, or one pattern with `name`, `direction`, `status`
      (`forming` or `confirmed`), `meaning`, `levels` (`trigger`, `target`,
      `invalidation`), `reward_risk`, `bars_since_breakout`, and

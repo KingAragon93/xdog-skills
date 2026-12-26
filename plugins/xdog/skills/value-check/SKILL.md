@@ -26,6 +26,10 @@ are available, say so. Do not quote ratios or price targets from memory.
    if the user wants the detail). Read:
    - `verdict`, `score`, `confidence`, `headline`
    - `price`, `sector`, `fiscal_period`, `as_of`
+   - `growth_basis` and `growth_period_end`: what the growth figures measure.
+     `ttm` means the latest four quarters against the four before, ending on
+     `growth_period_end`. `annual_filing` means the last fiscal year against
+     the one before, which can be close to a year old.
    - `key_metrics`: `pe_trailing`, `pe_forward`, `peg` (with `peg_basis`),
      `ev_ebitda`, `ps`, `fcf_yield`, `rev_growth_yoy`, `eps_growth`, `roe`,
      `analyst_target`
@@ -46,7 +50,9 @@ are available, say so. Do not quote ratios or price targets from memory.
      a year, which lags. Say so, and give `recent_target` beside it.
    - `warnings`
    - `rating_momentum`: `upgrades`, `downgrades`, `trend`
-   - `recent_changes`
+   - `rating_changes`: the upgrades and downgrades behind those counts, with
+     firm and date. (`recent_changes` is the newest notes of any kind, mostly
+     reiterations. Do not read it as a list of changes.)
 
 3. **Soundness.** Call `financial_health`. Read the grade, the bands for
    bankruptcy risk and financial strength, the debt and coverage figures, and
@@ -76,15 +82,17 @@ are available, say so. Do not quote ratios or price targets from memory.
 - A ratio needs a comparison: against peers (`peers_used`), the sector, or the
   company's own growth. Never call a P/E high or low by itself.
 - An analyst target is an opinion with a date, not a fair value. Give the
-  range (`target_low` to `target_high`) with it, and the number of analysts
-  from `consensus.total`. Under five is thin. `targets_issued_12m` counts
-  targets, not analysts.
+  range (`target_low` to `target_high`) with it, and the number of firms
+  behind it from `consensus_firms`. Under five is thin. `consensus.total`
+  counts ratings, and `targets_issued_12m` counts targets issued, so neither
+  is the number behind the target.
 - Quote upside from `implied_upside_pct` only. Never work it out from
   `avg_12m`: that average includes targets that have since been revised.
 - When `trend` is `falling` or `rising`, say targets are being cut or raised
   in the same sentence as the upside.
-- Give `fiscal_period` and `as_of`. Fundamentals are as old as the last
-  report.
+- Say what period the growth figures cover (`growth_basis`,
+  `growth_period_end`). When the basis is `annual_filing`, give
+  `fiscal_period` and say how old it is.
 - If `computed` is false for a lens, or it is in `lenses_skipped`, do not use
   that lens, and say it was skipped.
 - Banks, insurers and other financials: several measures do not apply. Follow
