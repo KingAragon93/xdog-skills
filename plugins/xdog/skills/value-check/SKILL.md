@@ -35,11 +35,16 @@ are available, say so. Do not quote ratios or price targets from memory.
 
 2. **Analysts.** Call `analyst_ratings`. Read:
    - `consensus`: counts of buy, hold and sell, `total`, `label`
-   - `price_target`: `consensus_target` (the 12-month average) with
-     `num_analysts` and `implied_upside_pct`; `recent_target` (targets issued
-     in the last quarter) with `implied_upside_recent_pct`; `trend`
-   - `warnings`: one appears when recent targets sit 15% or more away from
-     the 12-month consensus
+   - `price_target`: `consensus_target` (the current consensus, the same
+     figure `xdog_valuation` shows as `analyst_target`) with
+     `implied_upside_pct`; `target_low` and `target_high` (how far analysts
+     disagree); `trend` (`falling` means targets are being cut, `rising`
+     raised); `avg_12m`, `avg_3m`, `avg_1m` (the average target issued in
+     each window, which is what `trend` is read from)
+   - `consensus_basis`: normally `current`. `12m_average` means there was no
+     current consensus and the figure is an average of every target issued in
+     a year, which lags. Say so, and give `recent_target` beside it.
+   - `warnings`
    - `rating_momentum`: `upgrades`, `downgrades`, `trend`
    - `recent_changes`
 
@@ -71,13 +76,13 @@ are available, say so. Do not quote ratios or price targets from memory.
 - A ratio needs a comparison: against peers (`peers_used`), the sector, or the
   company's own growth. Never call a P/E high or low by itself.
 - An analyst target is an opinion with a date, not a fair value. Give the
-  number of analysts behind it. Under five is thin.
-- When `recent_target` and `consensus_target` differ, give both and lead with
-  the recent one. Never quote the 12-month upside alone while targets are
-  being cut or raised.
-- `xdog_valuation` and `analyst_ratings` can report different analyst
-  targets, because they average different windows. Quote the ratings tool's
-  figures and name the window.
+  range (`target_low` to `target_high`) with it, and the number of analysts
+  from `consensus.total`. Under five is thin. `targets_issued_12m` counts
+  targets, not analysts.
+- Quote upside from `implied_upside_pct` only. Never work it out from
+  `avg_12m`: that average includes targets that have since been revised.
+- When `trend` is `falling` or `rising`, say targets are being cut or raised
+  in the same sentence as the upside.
 - Give `fiscal_period` and `as_of`. Fundamentals are as old as the last
   report.
 - If `computed` is false for a lens, or it is in `lenses_skipped`, do not use
