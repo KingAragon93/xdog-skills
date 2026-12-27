@@ -32,6 +32,14 @@ Or ask your agent: "install the xDog skills".
 | `option-pick` | "Which call should I buy for a two-week NVDA swing?" |
 | `value-check` | "Is AAPL overvalued?" |
 | `find-setups` | "What's worth a look today?" |
+| `deep-dive` | "Deep dive into NVDA" |
+| `smart-money` | "What's the smart money doing in PLTR?" |
+| `trade-check` | "Walk me through whether to take this trade" |
+| `watchlist-check` | "How's my watchlist looking this morning?" |
+| `market-regime` | "What's the market regime, how should I position?" |
+| `whats-moving` | "What's moving COIN and how's it being talked about?" |
+| `scorecard` | "Run the full xDog scorecard on AMZN" |
+| `financials-breakdown` | "Break down HOOD's financials for me" |
 
 Each skill uses only numbers the tools return, and says so when something
 cannot be checked.
